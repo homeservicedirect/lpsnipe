@@ -63,4 +63,4 @@ You point at a landing page, pull the trigger, and the rebuild happens fast. No 
 
 ## Built from the lessons of a proof-of-concept rebuild
 
-An earlier proof-of-concept rebuild took ~20 hours of back-and-forth to get right because we kept guessing. This skill packages all the things that worked into a single repeatable workflow so the next clone takes 1-2 hours instead.
+An earlier proof-of-concept rebuild took ~20 hours of back-and-forth to get right because we kept guessing. This skill packages all the things that worked into a single repeatable workflow so the next clone takes about 20 minutes instead.
