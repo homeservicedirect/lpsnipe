@@ -1,0 +1,58 @@
+<!-- ================================================== -->
+<!-- SECTION {N}: {NAME}                                 -->
+<!-- Source block: {SOURCE_ID}                           -->
+<!-- Reference: reference/desktop-section-{NN}.png       -->
+<!--            reference/mobile-section-{NN}.png        -->
+<!-- ================================================== -->
+
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+  /* ---------- SCOPED RESET ---------- */
+  .lps-s{N}, .lps-s{N} * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  .lps-s{N} img { display: block; max-width: 100%; }
+  .lps-s{N} a { text-decoration: none; }
+
+  /* ---------- DESKTOP — block dimensions per source manifest ---------- */
+  .lps-s{N} {
+    width: 100%;
+    background: #ffffff;
+  }
+  .lps-s{N}-inner {
+    max-width: 1276px;
+    margin: 0 auto;
+    position: relative;
+    height: {BLOCK_HEIGHT}px;
+  }
+
+  /* ---------- HEADLINE / SUB / OTHER ELEMENTS ----------
+     Add per-element rules here, pulled from manifest.json.
+     Each rule should be position: absolute with the source's
+     left, top, width, height values.
+  ----------------------------------------------------- */
+
+  /* ---------- MOBILE ---------- */
+  @media (max-width: 900px) {
+    .lps-s{N}-inner {
+      height: auto;
+      padding: 30px 16px;
+    }
+    /* Reset all position:absolute → static and stack vertically.
+       Mobile font sizes should be calculated from the source's
+       (font-size × transform: scale matrix) value if the source
+       uses scale transforms on mobile. Use extract-styles.js to
+       check the live mobile rendered sizes. */
+  }
+</style>
+
+<div class="lps-s{N}">
+  <div class="lps-s{N}-inner">
+
+    <!-- Section markup goes here -->
+
+  </div>
+</div>

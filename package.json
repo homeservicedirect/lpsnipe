@@ -1,0 +1,14 @@
+{
+  "name": "lpsnipe-skill",
+  "version": "1.0.0",
+  "description": "Clone any landing page into section-by-section HTML/CSS for GoHighLevel",
+  "scripts": {
+    "init": "node scripts/init.js",
+    "screenshot": "node scripts/screenshot.js",
+    "verify": "node scripts/verify.js",
+    "extract-styles": "node scripts/extract-styles.js"
+  },
+  "dependencies": {
+    "playwright": "^1.40.0"
+  }
+}

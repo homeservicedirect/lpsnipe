@@ -1,0 +1,133 @@
+# {{PROJECT_NAME}} — Landing Page Clone
+
+Section-by-section HTML/CSS rebuild of [{{URL}}]({{URL}}) ready to paste into GoHighLevel Custom Code blocks.
+
+**Crawled:** {{CRAWLED_AT}}
+**Sections detected:** {{SECTION_COUNT}}
+**Status:** 🚧 In progress — see "Build progress" below
+
+---
+
+## How to work on this project
+
+You're Claude. Read this file at the start of every chat to know the state.
+
+### 1. Start the dev server
+
+```bash
+cd "{{OUT_PATH}}"
+python -m http.server 8000
+```
+
+### 2. Read `manifest.json` to know what's in the page
+
+```bash
+cat manifest.json | head -50
+```
+
+The manifest has every section's element list with computed styles. **Never guess fonts/sizes/colors — read them from the manifest.** If something is missing, re-extract:
+
+```bash
+node {{SKILL_DIR}}/scripts/extract-styles.js \
+  --url {{URL}} \
+  --selectors "#some-id, .some-class" \
+  --viewport mobile
+```
+
+### 3. Build sections one at a time
+
+For each unbuilt section in `sections/`:
+
+1. **Read** the live screenshots:
+   - `reference/desktop-section-{NN}.png`
+   - `reference/mobile-section-{NN}.png`
+2. **Read** the manifest entry for that section to know its elements
+3. **Copy** `{{SKILL_DIR}}/templates/section.html` to `sections/section-{NN}-{name}.html` and replace `{N}` with the section number
+4. **Fill in** the styles + markup from the manifest data
+5. **Build** with `node build.js`
+6. **Verify** with the verify script (Step 4 below)
+7. **Iterate** until verify passes for both desktop AND mobile
+
+### 4. Verify after every edit
+
+```bash
+node {{SKILL_DIR}}/scripts/verify.js \
+  --section {N} --viewport desktop --out "{{OUT_PATH}}"
+```
+
+Then **read the output PNG file** at `work/local-section-{NN}-desktop.png` AND `reference/desktop-section-{NN}.png` and visually compare them. If they don't match, fix and re-run.
+
+Then do the same for mobile:
+
+```bash
+node {{SKILL_DIR}}/scripts/verify.js \
+  --section {N} --viewport mobile --out "{{OUT_PATH}}"
+```
+
+### 5. Mark progress as you go
+
+Update the "Build progress" section below with ✅ as each section's desktop AND mobile pass verification.
+
+### 6. Clean up `work/` at the end
+
+```bash
+rm -rf work/
+```
+
+---
+
+## Critical rules
+
+1. **Pull every value from `manifest.json`** — never guess fonts, sizes, weights, colors, line-heights, padding, or positions.
+2. **Verify with screenshots after every change** — read the PNG file in your context and visually compare to the reference before claiming done. Don't trust your assumptions about how the section renders.
+3. **`deviceScaleFactor: 1`** for all screenshots (the verify script does this automatically).
+4. **One section at a time.** Don't batch.
+5. **Desktop first, then mobile.** Get desktop matching, then do mobile.
+6. **Mobile font sizes** may need to be calculated from source `font-size × transform: scale()`. Use `extract-styles.js` on the live mobile URL to get rendered sizes.
+7. **Each section is self-contained** with class prefix `.lps-s1` through `.lps-s{N}`. All CSS scoped under the prefix.
+8. **Form fields are NEVER hardcoded** if this is for GHL. Use `.lps-form-slot` with a clearly-commented placeholder block.
+9. **Delete `work/` screenshots** after verification. They're throwaway.
+10. **Read the lpsnipe `SKILL.md`** at `{{SKILL_DIR}}/SKILL.md` for the full workflow and past mistakes to avoid.
+
+---
+
+## Build progress
+
+| # | Section | Desktop | Mobile | File |
+|---|---------|---------|--------|------|
+| 1 | (name) | ⬜ | ⬜ | `sections/section-01-...html` |
+| 2 | (name) | ⬜ | ⬜ | `sections/section-02-...html` |
+| ... | | | | |
+
+(Edit this table as you build each section.)
+
+---
+
+## Files in this project
+
+```
+{{PROJECT_NAME}}/
+├── CLAUDE.md           ← THIS FILE
+├── source.html         ← Full HTML of the live page
+├── manifest.json       ← Per-element computed styles + section coordinates
+├── build.js            ← node build.js → index.html
+├── index.html          ← Built preview
+├── reference/          ← Live screenshots — DO NOT EDIT
+│   ├── desktop-full.png
+│   ├── mobile-full.png
+│   ├── desktop-section-01.png
+│   ├── mobile-section-01.png
+│   └── ...
+├── sections/           ← The N section HTML files (your output)
+│   └── section-01-*.html
+└── work/               ← Throwaway local screenshots from verify (delete when done)
+```
+
+---
+
+## Brand info (fill in as you discover from manifest.json)
+
+- **Primary colors:** (TBD — check first section's manifest entry)
+- **Fonts:** (TBD)
+- **Container max-width:** (TBD — usually 1200-1280px)
+- **Mobile breakpoint:** (TBD — usually 600px or 900px)
